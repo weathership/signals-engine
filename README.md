@@ -23,11 +23,13 @@ that pin alongside the engine and ships the snapshot:
 - `signals_engine.proto_root()` — `protoc -I` directory (`zndx/` plus
   `inference/open_inference_grpc.proto`)
 - `signals_engine.wire` — Python for `zndx.engine.v1`, `zndx.scheduler.v1`,
-  `zndx.agent.v1`, `zndx.supervision.v1`, and `inference`
+  `zndx.agent.v1`, `zndx.supervision.v1`, `zndx.semantica.v1`, and `inference`
 
-This process registers Engine and OIP. Scheduler, agent, and supervision
-stubs are on the snapshot for a host that implements those services itself.
-The Signals scheduler remains the process on `:50551`.
+This process registers Engine and OIP. Scheduler, agent, supervision, and
+Semantica stubs are on the snapshot for a host that implements those
+services itself. The Signals scheduler remains the process on `:50551`.
+The Semantica engine is the only server of `zndx.semantica.v1`; other
+hosts compile the client and dial that engine.
 
 Wire changes are additive inside a version. A break is a new package.
 
